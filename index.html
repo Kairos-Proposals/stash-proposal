@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STASH | DON'T STOP DIGGIN' | 2026.9.22–23 多摩センター</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Permanent+Marker&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:     #0e0d0b;
+      --bg2:    #131210;
+      --bg3:    #1a1816;
+      --cream:  #f0e8d5;
+      --yellow: #f5d000;
+      --orange: #e84500;
+      --gray:   #222120;
+      --gray2:  #2e2c29;
+      --gray3:  #3b3935;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.032;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 1.5rem;
+      background: linear-gradient(to bottom, rgba(14,13,11,0.94) 0%, transparent 100%);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      letter-spacing: 0.06em;
+      color: var(--yellow);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.67rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.5;
+      text-decoration: none;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 1; color: var(--yellow); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 600;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--cream);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── MOBILE OVERLAY ── */
+    .mob-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(14,13,11,0.98);
+      z-index: 490;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 3rem 2rem 3.5rem;
+      gap: 0.6rem;
+    }
+
+    .mob-overlay.open { display: flex; }
+
+    .mob-overlay::before {
+      content: '// MENU';
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      color: var(--orange);
+      opacity: 0.7;
+    }
+
+    .mob-overlay a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.8rem, 13vw, 5rem);
+      line-height: 1;
+      color: var(--cream);
+      text-decoration: none;
+      transition: color 0.2s;
+      border-bottom: 1px solid var(--gray2);
+      padding-bottom: 0.4rem;
+    }
+
+    .mob-overlay a:last-child { border-bottom: none; }
+    .mob-overlay a:hover { color: var(--yellow); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100svh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 55% 70% at 10% 75%, rgba(232,69,0,0.22) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 88% 12%, rgba(245,208,0,0.07) 0%, transparent 55%),
+        var(--bg);
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        88deg,
+        transparent,
+        transparent 90px,
+        rgba(255,255,255,0.007) 90px,
+        rgba(255,255,255,0.007) 91px
+      );
+    }
+
+    /* Character placeholder – desktop right side */
+    .hero-char {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 36vw;
+      max-width: 310px;
+      height: 58vh;
+      background: linear-gradient(to top, var(--gray2), transparent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      border-left: 1px dashed var(--gray3);
+    }
+
+    .hero-char-icon { font-size: 2.8rem; opacity: 0.25; }
+
+    .hero-char-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.2;
+    }
+
+    /* STAMP */
+    .hero-stamp {
+      position: absolute;
+      top: 110px;
+      right: calc(36vw + 1.5rem);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      color: var(--orange);
+      border: 2px solid var(--orange);
+      padding: 0.22rem 0.55rem;
+      transform: rotate(10deg);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 1.5rem 1.5rem 2.5rem;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.35;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      line-height: 0.82;
+      letter-spacing: -0.01em;
+    }
+
+    .ht-solid {
+      display: block;
+      font-size: clamp(5.5rem, 27vw, 11rem);
+      color: var(--cream);
+    }
+
+    .ht-outline {
+      display: block;
+      font-size: clamp(5.5rem, 27vw, 11rem);
+      -webkit-text-stroke: 1.5px rgba(240,232,213,0.28);
+      color: transparent;
+    }
+
+    .hero-tagline {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(1rem, 4.2vw, 1.9rem);
+      color: var(--yellow);
+      display: inline-block;
+      transform: rotate(-1.5deg);
+      margin-top: 0.65rem;
+    }
+
+    .hero-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(240,232,213,0.1);
+      margin: 2rem 0 1.2rem;
+    }
+
+    .hero-date {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.6rem, 7vw, 3rem);
+      letter-spacing: 0.07em;
+      color: var(--orange);
+      line-height: 1;
+    }
+
+    .hero-venue {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      color: var(--cream);
+      opacity: 0.52;
+      margin-top: 0.35rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--yellow);
+      overflow: hidden;
+      padding: 0.6rem 0;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: slide 24s linear infinite;
+    }
+
+    .ticker-seg {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.2em;
+      color: var(--bg);
+      padding: 0 2.5rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @keyframes slide {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-33.333%); }
+    }
+
+    /* ── SECTION BASE ── */
+    .section {
+      padding: 4.5rem 1.5rem;
+      position: relative;
+    }
+
+    .s-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.57rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--orange);
+      opacity: 0.75;
+      margin-bottom: 0.6rem;
+    }
+
+    .s-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 9vw, 5rem);
+      line-height: 0.87;
+      letter-spacing: 0.03em;
+      margin-bottom: 2rem;
+    }
+
+    .hr { height: 1px; background: var(--gray2); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--bg2); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .i-card {
+      background: var(--gray);
+      border-left: 3px solid var(--orange);
+      padding: 1.1rem 1.2rem;
+    }
+
+    .i-tag {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.56rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.35rem;
+    }
+
+    .i-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.45rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      line-height: 1.05;
+    }
+
+    .i-note {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.66rem;
+      color: var(--cream);
+      opacity: 0.48;
+      margin-top: 0.25rem;
+      line-height: 1.45;
+    }
+
+    .feat-list { list-style: none; }
+
+    .feat-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 0.88rem 0;
+      border-bottom: 1px solid var(--gray2);
+    }
+
+    .feat-item:last-child { border-bottom: none; }
+
+    .feat-icon { font-size: 1.05rem; flex-shrink: 0; margin-top: 3px; }
+
+    .feat-body {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      color: var(--cream);
+      opacity: 0.75;
+      line-height: 1.7;
+    }
+
+    .feat-body b {
+      display: block;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--cream);
+      opacity: 1;
+      margin-bottom: 0.12rem;
+    }
+
+    /* ── AUDIENCE TABS ── */
+    #audience { background: var(--bg3); }
+
+    .tabs-bar {
+      display: flex;
+      border-bottom: 2px solid var(--gray2);
+      margin-bottom: 2rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .t-btn {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      padding: 0.55rem 1.25rem;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      color: var(--cream);
+      opacity: 0.32;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.22s, color 0.22s, border-color 0.22s;
+      flex-shrink: 0;
+    }
+
+    .t-btn.on { opacity: 1; color: var(--yellow); border-bottom-color: var(--yellow); }
+
+    .t-pane { display: none; }
+    .t-pane.on { display: block; }
+
+    .dot-list { list-style: none; margin: 1.5rem 0; }
+
+    .dot-list li {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.72rem 0;
+      border-bottom: 1px solid var(--gray2);
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      color: var(--cream);
+      opacity: 0.77;
+      line-height: 1.65;
+    }
+
+    .dot-list li::before {
+      content: '▸';
+      color: var(--orange);
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      margin-top: 4px;
+    }
+
+    .apply-wrap { margin-top: 2rem; }
+
+    .apply-inner {
+      background: var(--yellow);
+      padding: 1.5rem;
+    }
+
+    .apply-badge {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 0.85rem;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .apply-inner p {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.8rem;
+      color: var(--bg);
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.18em;
+      text-decoration: none;
+      padding: 0.68rem 1.8rem;
+      transition: transform 0.12s ease, background 0.18s, color 0.18s, border-color 0.18s;
+      cursor: pointer;
+      border: 2px solid transparent;
+      line-height: 1;
+    }
+
+    .btn:hover  { transform: translate(-3px, -3px); }
+    .btn:active { transform: translate(1px, 1px); }
+
+    .btn-y { background: var(--yellow); color: var(--bg); border-color: var(--yellow); }
+    .btn-y:hover { background: var(--orange); border-color: var(--orange); color: var(--cream); }
+
+    .btn-o { background: transparent; color: var(--cream); border-color: rgba(240,232,213,0.5); }
+    .btn-o:hover { border-color: var(--yellow); color: var(--yellow); }
+
+    .btn-k { background: var(--bg); color: var(--cream); border-color: var(--bg); }
+    .btn-k:hover { background: var(--orange); border-color: var(--orange); }
+
+    /* ── ACCESS ── */
+    #access { background: var(--bg2); }
+
+    .access-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .map-ph {
+      background: var(--gray);
+      border: 1px solid var(--gray2);
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .map-ph-icon { font-size: 1.5rem; opacity: 0.25; }
+
+    .map-ph span {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.25;
+    }
+
+    .ac-cards { display: flex; flex-direction: column; gap: 0.6rem; }
+
+    .ac-card {
+      background: var(--gray);
+      border-left: 3px solid var(--yellow);
+      padding: 0.9rem 1.1rem;
+    }
+
+    .ac-tag {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.56rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 0.28rem;
+    }
+
+    .ac-val {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      color: var(--cream);
+      opacity: 0.82;
+      line-height: 1.6;
+    }
+
+    /* ── INSTAGRAM ── */
+    #instagram {
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .ig-title {
+      font-family: 'Permanent Marker', cursive;
+      font-size: clamp(2.2rem, 9vw, 4rem);
+      color: var(--yellow);
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .ig-body {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.82rem;
+      color: var(--cream);
+      opacity: 0.55;
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      margin-bottom: 2rem;
+    }
+
+    .ig-cell {
+      aspect-ratio: 1;
+      background: var(--gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      opacity: 0.22;
+    }
+
+    .ig-handle {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 1.15rem;
+      color: var(--cream);
+      opacity: 0.55;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--bg);
+      padding: 3rem 1.5rem 2.5rem;
+      border-top: 1px solid var(--gray2);
+    }
+
+    .ft-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      letter-spacing: 0.06em;
+      color: var(--cream);
+      line-height: 0.85;
+    }
+
+    .ft-sub {
+      font-family: 'Permanent Marker', cursive;
+      font-size: 0.88rem;
+      color: var(--yellow);
+      margin-top: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .ft-nav {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .ft-nav a {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.67rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      opacity: 0.32;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .ft-nav a:hover { opacity: 0.7; }
+
+    .ft-copy {
+      font-family: 'Courier Prime', monospace;
+      font-size: 0.6rem;
+      color: var(--cream);
+      opacity: 0.2;
+      line-height: 1.8;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── REVEAL ANIMATION ── */
+    .rev {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .rev.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 767px) {
+      .nav-links  { display: none; }
+      .hamburger  { display: flex; }
+      .hero-char  { display: none; }
+      .hero-stamp { right: 1.5rem; top: 90px; }
+    }
+
+    @media (min-width: 768px) {
+      .info-grid   { grid-template-columns: repeat(4, 1fr); }
+      .access-wrap { flex-direction: row; }
+      .map-ph      { flex: 1.2; height: auto; min-height: 200px; }
+      .ac-cards    { flex: 1; }
+    }
+
+    @media (min-width: 1024px) {
+      .section       { padding: 5.5rem 4rem; }
+      nav            { padding: 1.2rem 4rem; }
+      .hero-content  { padding: 1.5rem 4rem 3rem; }
+      .hero-stamp    { right: calc(36vw + 2rem); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#hero" class="nav-logo">STASH</a>
+  <ul class="nav-links">
+    <li><a href="#about">概要</a></li>
+    <li><a href="#audience">来場・出店</a></li>
+    <li><a href="#access">アクセス</a></li>
+    <li><a href="#instagram">Instagram</a></li>
+  </ul>
+  <div class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── MOBILE OVERLAY ── -->
+<div class="mob-overlay" id="mob">
+  <a href="#about"     onclick="closeMob()">概要</a>
+  <a href="#audience"  onclick="closeMob()">来場・出店</a>
+  <a href="#access"    onclick="closeMob()">アクセス</a>
+  <a href="#instagram" onclick="closeMob()">Instagram</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- キャラクタープレースホルダー（デスクトップ右側） -->
+  <div class="hero-char">
+    <div class="hero-char-icon">🎭</div>
+    <div class="hero-char-label">Character</div>
+    <div class="hero-char-label">Placeholder</div>
+  </div>
+
+  <div class="hero-stamp">FREE ENTRY</div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">// 一般社団法人 TMC presents</p>
+
+    <h1 class="hero-title">
+      <span class="ht-solid">STASH</span>
+      <span class="ht-outline">STASH</span>
+    </h1>
+
+    <p class="hero-tagline">— Don't Stop Diggin' —</p>
+
+    <div class="hero-divider"></div>
+
+    <div class="hero-date">2026. SEP. 22 – 23</div>
+    <div class="hero-venue">多摩センター駅前歩道 ／ 西東京最大級の古着フェス</div>
+
+    <div class="hero-btns">
+      <a href="#about"    class="btn btn-y">イベント詳細を見る</a>
+      <a href="#audience" class="btn btn-o">出店者申込</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-seg">STASH&emsp;×&emsp;DON'T STOP DIGGIN'&emsp;×&emsp;2026.9.22–23&emsp;×&emsp;多摩センター&emsp;×&emsp;西東京最大級の古着フェス&emsp;×&emsp;FREE ENTRY&emsp;</span>
+    <span class="ticker-seg">STASH&emsp;×&emsp;DON'T STOP DIGGIN'&emsp;×&emsp;2026.9.22–23&emsp;×&emsp;多摩センター&emsp;×&emsp;西東京最大級の古着フェス&emsp;×&emsp;FREE ENTRY&emsp;</span>
+    <span class="ticker-seg">STASH&emsp;×&emsp;DON'T STOP DIGGIN'&emsp;×&emsp;2026.9.22–23&emsp;×&emsp;多摩センター&emsp;×&emsp;西東京最大級の古着フェス&emsp;×&emsp;FREE ENTRY&emsp;</span>
+  </div>
+</div>
+
+<!-- ── ABOUT ── -->
+<section class="section" id="about">
+  <p class="s-label rev">// Event Info</p>
+  <h2 class="s-title rev d1">イベント概要</h2>
+
+  <div class="info-grid rev d2">
+    <div class="i-card">
+      <div class="i-tag">Date</div>
+      <div class="i-val">SEP 22–23</div>
+      <div class="i-note">2026年9月22日(火)・23日(水)</div>
+    </div>
+    <div class="i-card">
+      <div class="i-tag">Venue</div>
+      <div class="i-val">多摩センター</div>
+      <div class="i-note">駅前歩道</div>
+    </div>
+    <div class="i-card">
+      <div class="i-tag">Entry</div>
+      <div class="i-val">FREE</div>
+      <div class="i-note">入場無料</div>
+    </div>
+    <div class="i-card">
+      <div class="i-tag">Host</div>
+      <div class="i-val">TMC</div>
+      <div class="i-note">一般社団法人<br>タイムマシーンカンパニー</div>
+    </div>
+  </div>
+
+  <ul class="feat-list rev d3">
+    <li class="feat-item">
+      <span class="feat-icon">👕</span>
+      <div class="feat-body">
+        <b>VINTAGE MARKET</b>
+        古着・ヴィンテージ・ストリートアパレルが集結。掘れば掘るほど出会いがある。
+      </div>
+    </li>
+    <li class="feat-item">
+      <span class="feat-icon">🎵</span>
+      <div class="feat-body">
+        <b>LIVE MUSIC × DJ</b>
+        ストリートの空気を後押しするDJセット・ライブパフォーマンス。
+      </div>
+    </li>
+    <li class="feat-item">
+      <span class="feat-icon">🎨</span>
+      <div class="feat-body">
+        <b>GRAFFITI × ART</b>
+        グラフィティ・ストリートアート展示。カルチャーが空間を染める。
+      </div>
+    </li>
+    <li class="feat-item">
+      <span class="feat-icon">🍜</span>
+      <div class="feat-body">
+        <b>FOOD × DRINK</b>
+        フード・ドリンク出店あり。一日中いられる場所。
+      </div>
+    </li>
+  </ul>
+</section>
+
+<div class="hr"></div>
+
+<!-- ── AUDIENCE ── -->
+<section class="section" id="audience">
+  <div class="tabs-bar">
+    <button class="t-btn on" onclick="switchTab(this,'visitor')">🛍&nbsp;来場者の方へ</button>
+    <button class="t-btn"    onclick="switchTab(this,'vendor')">📦&nbsp;出店者募集</button>
+  </div>
+
+  <!-- VISITOR -->
+  <div class="t-pane on" id="tp-visitor">
+    <p class="s-label">// For Visitors</p>
+    <h2 class="s-title">来て・掘って<br>感じろ。</h2>
+
+    <ul class="dot-list">
+      <li>入場無料。誰でも気軽に来れる、西東京最大級の古着フェス。</li>
+      <li>古着・ヴィンテージ・ストリートブランドが一堂に会するマーケット。</li>
+      <li>多摩センター駅から徒歩1分。電車でアクセス抜群。</li>
+      <li>DJパフォーマンス・グラフィティ展示など、買い物を超えた体験。</li>
+      <li>最新情報・天候対応はInstagramでリアルタイム発信。</li>
+    </ul>
+
+    <a href="#instagram" class="btn btn-o">Instagramで最新情報をフォロー&nbsp;→</a>
+  </div>
+
+  <!-- VENDOR -->
+  <div class="t-pane" id="tp-vendor">
+    <p class="s-label">// For Vendors</p>
+    <h2 class="s-title">出店者募集<br>受付中。</h2>
+
+    <ul class="dot-list">
+      <li>古着・ヴィンテージ・ストリートブランド・ハンドメイドアパレルなど歓迎。</li>
+      <li>西東京のカルチャーシーンをともに盛り上げるブランド・個人ショップを求む。</li>
+      <li>ブース料金・サイズ・詳細は申込フォームまたはDMにてお問い合わせ。</li>
+      <li>出店者は公式Instagram・WEBで紹介予定。露出機会にもつながる。</li>
+    </ul>
+
+    <div class="apply-wrap">
+      <div class="apply-inner">
+        <div class="apply-badge">// 出店者募集中</div>
+        <p>
+          出店にご興味のある方は下記よりご応募ください。<br>
+          内容確認後、担当よりご連絡いたします。<br>
+          ※定員に達し次第、募集を締め切ります。
+        </p>
+        <a href="#" class="btn btn-k">出店申込フォームへ&nbsp;→</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ── ACCESS ── -->
+<section class="section rev" id="access">
+  <p class="s-label">// Location</p>
+  <h2 class="s-title">アクセス</h2>
+
+  <div class="access-wrap">
+    <div class="map-ph">
+      <div class="map-ph-icon">📍</div>
+      <span>Google Map</span>
+      <span>Placeholder</span>
+    </div>
+
+    <div class="ac-cards">
+      <div class="ac-card">
+        <div class="ac-tag">Venue</div>
+        <div class="ac-val">多摩センター駅前歩道<br>東京都多摩市落合</div>
+      </div>
+      <div class="ac-card">
+        <div class="ac-tag">Train</div>
+        <div class="ac-val">
+          小田急多摩線 / 京王相模原線<br>
+          多摩センター駅 徒歩約1分
+        </div>
+      </div>
+      <div class="ac-card">
+        <div class="ac-tag">Schedule</div>
+        <div class="ac-val">
+          2026年9月22日(火)・23日(水)<br>
+          開催時間：[TBD]
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hr"></div>
+
+<!-- ── INSTAGRAM ── -->
+<section class="section rev" id="instagram">
+  <p class="s-label" style="text-align:center;">// Follow Us</p>
+  <h2 class="ig-title">Stay<br>Plugged In.</h2>
+
+  <p class="ig-body">
+    最新情報・出店者紹介・当日の熱量は<br>
+    Instagramでリアルタイム発信中。
+  </p>
+
+  <div class="ig-grid">
+    <div class="ig-cell">📷</div>
+    <div class="ig-cell">📷</div>
+    <div class="ig-cell">📷</div>
+    <div class="ig-cell">📷</div>
+    <div class="ig-cell">📷</div>
+    <div class="ig-cell">📷</div>
+  </div>
+
+  <div class="ig-handle">@stashdig</div>
+
+  <a href="https://instagram.com/stashdig" target="_blank" rel="noopener" class="btn btn-y">
+    フォローする
+  </a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="ft-logo">STASH</div>
+  <div class="ft-sub">— Don't Stop Diggin' —</div>
+
+  <ul class="ft-nav">
+    <li><a href="#about">概要</a></li>
+    <li><a href="#audience">来場・出店</a></li>
+    <li><a href="#access">アクセス</a></li>
+    <li><a href="#instagram">Instagram</a></li>
+    <li><a href="https://stashdig.com" target="_blank" rel="noopener">stashdig.com</a></li>
+  </ul>
+
+  <div class="ft-copy">
+    © 2026 一般社団法人タイムマシーンカンパニー<br>
+    STASH — DON'T STOP DIGGIN' ／ 多摩センター駅前歩道 ／ 2026.9.22–23
+  </div>
+</footer>
+
+<script>
+  /* Mobile Menu */
+  function toggleMenu() {
+    var ham = document.getElementById('ham');
+    var mob = document.getElementById('mob');
+    ham.classList.toggle('open');
+    mob.classList.toggle('open');
+    document.body.style.overflow = mob.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function closeMob() {
+    document.getElementById('ham').classList.remove('open');
+    document.getElementById('mob').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* Tabs */
+  function switchTab(btn, id) {
+    document.querySelectorAll('.t-btn').forEach(function(b) { b.classList.remove('on'); });
+    document.querySelectorAll('.t-pane').forEach(function(p) { p.classList.remove('on'); });
+    btn.classList.add('on');
+    document.getElementById('tp-' + id).classList.add('on');
+  }
+
+  /* Reveal on Scroll */
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.rev').forEach(function(el) { io.observe(el); });
+</script>
+</body>
+</html>
